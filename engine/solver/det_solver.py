@@ -26,8 +26,8 @@ class DetSolver(BaseSolver):
         self.train()
         args = self.cfg
 
-        n_parameters, model_stats = stats(self.cfg)
-        print(model_stats)
+       # n_parameters, model_stats = stats(self.cfg)
+       # print(model_stats)
         print("-"*42 + "Start training" + "-"*43)
 
         self.self_lr_scheduler = False

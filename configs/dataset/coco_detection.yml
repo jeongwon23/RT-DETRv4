@@ -4,21 +4,21 @@ evaluator:
   type: CocoEvaluator
   iou_types: ['bbox', ]
 
-num_classes: 80
-remap_mscoco_category: True
+num_classes: 9
+remap_mscoco_category: False
 
 train_dataloader: 
   type: DataLoader
   dataset: 
     type: CocoDetection
-    img_folder: /root/share/data/COCO2017/train2017/
-    ann_file: /root/share/data/COCO2017/annotations/instances_train2017.json
+    img_folder: /root/train2val/train
+    ann_file: /root/train2val/annotations/instances_train.json
     return_masks: False
     transforms:
       type: Compose
       ops: ~
   shuffle: True
-  num_workers: 4
+  num_workers: 2
   drop_last: True 
   collate_fn:
     type: BatchImageCollateFunction
@@ -28,14 +28,14 @@ val_dataloader:
   type: DataLoader
   dataset: 
     type: CocoDetection
-    img_folder: /root/share/data/COCO2017/val2017/
-    ann_file: /root/share/data/COCO2017/annotations/instances_val2017.json
+    img_folder: /root/train2val/val
+    ann_file: /root/train2val/annotations/instances_val.json
     return_masks: False
     transforms:
       type: Compose
       ops: ~ 
   shuffle: False
-  num_workers: 4
+  num_workers: 2
   drop_last: False
   collate_fn:
     type: BatchImageCollateFunction

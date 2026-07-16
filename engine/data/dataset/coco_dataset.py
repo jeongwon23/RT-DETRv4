@@ -132,7 +132,7 @@ class ConvertCocoPolysToMask(object):
         if category2label is not None:
             labels = [category2label[obj["category_id"]] for obj in anno]
         else:
-            labels = [obj["category_id"] for obj in anno]
+            labels = [obj["category_id"]-1 for obj in anno]
 
         labels = torch.tensor(labels, dtype=torch.int64)
 
