@@ -14,6 +14,7 @@ GLOBAL_CONFIG = defaultdict(dict)
 
 
 
+
 def register(dct :Any=GLOBAL_CONFIG, name=None, force=False):
     """
         dct:
